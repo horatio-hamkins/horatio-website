@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /blog/
+Allow: /
+
+Sitemap: https://horatio.hamkins.org/sitemap.xml
