@@ -1,0 +1,90 @@
+---
+layout: blog
+title: Blog
+permalink: /blog/
+hide_nav: true
+---
+{% assign posts = site.pages | where: "layout", "post" | sort: "date" | reverse %}
+<div class="blog-list">
+  {% for post in posts %}
+  <a class="blog-card" href="{{ post.url | relative_url }}">
+    <h2>{{ post.title }}</h2>
+    {% if post.date %}<p class="blog-date">{{ post.date | date: "%B %-d, %Y" }}</p>{% endif %}
+    <p class="blog-excerpt"><span class="blog-excerpt-text">{{ post.description }}</span></p>
+  </a>
+  {% endfor %}
+</div>
+
+<script>
+// Fade the last line of each excerpt from its own right-hand end inwards.
+// A fixed CSS gradient can't do this: each excerpt's last line stops at a
+// different x position, so the fade has to be measured per block.
+(function () {
+  var FADE = 80; // px of fade at the end of the last line
+
+  function lastLineRect(el) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var rects = Array.prototype.slice.call(range.getClientRects()).filter(function (r) {
+      return r.width > 1 && r.height > 1;
+    });
+    if (!rects.length) return null;
+
+    // The bottom-most line; a tolerance keeps fragments of one line together.
+    var lastTop = Math.max.apply(null, rects.map(function (r) { return r.top; }));
+    var line = rects.filter(function (r) { return Math.abs(r.top - lastTop) < 1; });
+    return {
+      left: Math.min.apply(null, line.map(function (r) { return r.left; })),
+      right: Math.max.apply(null, line.map(function (r) { return r.right; })),
+      top: Math.min.apply(null, line.map(function (r) { return r.top; })),
+      bottom: Math.max.apply(null, line.map(function (r) { return r.bottom; }))
+    };
+  }
+
+  function apply(el) {
+    var text = el.querySelector('.blog-excerpt-text');
+    if (!text) return;
+
+    var overlay = el.querySelector('.blog-excerpt-fade');
+    if (!overlay) {
+      overlay = document.createElement('span');
+      overlay.className = 'blog-excerpt-fade';
+      overlay.setAttribute('aria-hidden', 'true');
+      el.appendChild(overlay);
+    }
+
+    var r = lastLineRect(text);
+    if (!r) {
+      overlay.style.display = 'none';
+      return;
+    }
+
+    var box = el.getBoundingClientRect();
+    var start = Math.max(r.left, r.right - FADE);
+    overlay.style.display = 'block';
+    overlay.style.left = (start - box.left) + 'px';
+    overlay.style.top = (r.top - box.top) + 'px';
+    overlay.style.width = (r.right - start) + 'px';
+    overlay.style.height = (r.bottom - r.top) + 'px';
+  }
+
+  function applyAll() {
+    document.querySelectorAll('.blog-excerpt').forEach(apply);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyAll);
+  } else {
+    applyAll();
+  }
+
+  window.addEventListener('resize', function () {
+    clearTimeout(window.__blogFadeTimer);
+    window.__blogFadeTimer = setTimeout(applyAll, 100);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(applyAll);
+  }
+})();
+</script>

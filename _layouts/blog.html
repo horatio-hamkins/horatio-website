@@ -1,0 +1,39 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+  <title>{% if page.title %}{{ page.title }} &middot; {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
+  <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+  <meta name="author" content="{{ site.name }}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+
+  <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
+  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+</head>
+
+<body class="blog-body">
+  <div class="blog-wrap">
+    <header class="blog-header">
+      <a class="blog-site" href="{{ '/blog' | relative_url }}">{{ site.name }}</a>
+      {% unless page.hide_nav %}
+      <nav class="blog-nav"><a href="{{ '/blog/' | relative_url }}">Blog</a></nav>
+      {% endunless %}
+    </header>
+
+    <main class="blog-main">
+      {{ content }}
+    </main>
+
+    <footer class="blog-footer">
+      <a href="{{ '/' | relative_url }}">&larr; Homepage</a>
+    </footer>
+  </div>
+
+  <!-- GoatCounter pageview analytics -->
+  <script data-goatcounter="https://horatiowebsite.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+
+</html>
