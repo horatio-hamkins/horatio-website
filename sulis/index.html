@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sulis</title>
+
+  <!--
+    STARTER PROJECT PAGE
+    --------------------
+    Replace every [bracketed] placeholder with your own text.
+    Photos are in ../images/sulis/ (01.jpg - 14.jpg) and in the
+    Devpost gallery order. The demo video is the trimmed clip at
+    ../images/sulisworkbench.mp4. Delete or rearrange any
+    blocks you don't need. No build step or dependencies.
+  -->
+
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #68717d;
+      --rule: #e4e7eb;
+      --bg: #ffffff;
+      --soft: #f5f6f7;
+      --accent: #126b5a;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      font-size: 17px;
+    }
+
+    img, video { display: block; max-width: 100%; height: auto; }
+
+    a { color: var(--accent); text-underline-offset: 3px; }
+
+    .page {
+      width: min(100% - 2.5rem, 980px);
+      margin: 0 auto;
+      padding: 4.5rem 0 5rem;
+    }
+
+    header { margin-bottom: 2.75rem; }
+
+    .eyebrow {
+      margin: 0 0 .75rem;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      font-weight: 700;
+    }
+
+    .lede {
+      margin: 1rem 0 0;
+      max-width: 62ch;
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      color: var(--muted);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.5rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .95rem;
+      color: var(--muted);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .links a {
+      display: inline-block;
+      padding: .55rem .95rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--soft);
+    }
+
+    .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+    figure { margin: 0; }
+
+    .hero img, .demo video {
+      width: 100%;
+      border-radius: var(--radius);
+      background: var(--soft);
+    }
+
+    .hero { margin-bottom: 2.75rem; }
+
+    .demo { margin: 0 0 2.75rem; }
+
+    .demo video { aspect-ratio: 2 / 1; object-fit: cover; }
+
+    figcaption {
+      margin-top: .7rem;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    section { margin-top: 2.75rem; }
+
+    h2 {
+      margin: 0 0 .85rem;
+      font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+      letter-spacing: -.01em;
+    }
+
+    .copy { max-width: 70ch; }
+
+    .copy p { margin: 0 0 1rem; }
+
+    .copy p:last-child { margin-bottom: 0; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .facts li {
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--soft);
+      font-size: .95rem;
+    }
+
+    .facts strong {
+      display: block;
+      margin-bottom: .15rem;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .gallery {
+      columns: 2;
+      column-gap: 1rem;
+    }
+
+    .gallery a {
+      display: block;
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--soft);
+    }
+
+    .gallery img {
+      width: 100%;
+      transition: transform .25s ease;
+    }
+
+    .gallery a:hover img { transform: scale(1.02); }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 760px) {
+      .gallery { columns: 3; }
+    }
+
+    @media (max-width: 560px) {
+      .page { padding-top: 3rem; }
+      .gallery { columns: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <header>
+      <p class="eyebrow">2026 · Hackathon Project</p>
+      <h1>Sulis: The Omniscient Autonomous Workbench Assistant</h1>
+      <p class="lede">A cleaning robot that will identify which tools and equipment are out, and put them away. Sulis is intended to run autonomously or over voice control.</p>
+
+      <p class="meta">
+      Charlie, Horatio, Max, and William
+      <a href="https://hack.bathcs.com" target="_blank" rel="noopener noreferrer">hack.bathcs.com</a>
+    </p>
+      
+    </header>
+
+    <figure class="hero">
+      <img src="../images/sulis/01.jpg" alt="">
+    </figure>
+
+    <section>
+      <h2>Inspiration</h2>
+      <p>The second law of hackathons state that the disorder of one's workbench tends to a maximum. Having participated in previous hackathons ourselves, we wholeheartedly agree, and thus in Bath hack 2026, we aimed to remedy this problem. Much like Sisyphus, poor Sulis (the godess of Bath) is stuck in an eternal quest to keep the workbench as tidy as possible.</p>
+    </section>
+
+    <section>
+      <h2>Voice Control Demonstration</h2>
+
+      <video controls playsinline preload="auto"
+             poster="../images/sulis-voicecontrol-poster.jpg">
+        <source src="../images/sulis-voicecontrol.mp4" type="video/mp4">
+      </video>
+
+      <p>Sulis uses computer vision to detect tools you have left out. Using a gantry above the back of your desk, the robotic arm traverses to the offending item for collection using a compliant gripper. It also can act as a general assistant for your engineering tasks: fetching tools, acting as a helping hand, perhaps even performing simple assembly tasks. It is designed to be able to reach up and access storage drawers, shelves and pegboards on the wall, as well as forwards across your entire desk, thanks to the combined arm and gantry design.</p>
+    </section>
+
+
+    <section>
+      <h2>Build Process</h2>
+      <div class="gallery">
+        <a href="../images/sulis/02.jpg" target="_blank" rel="noopener"><img src="../images/sulis/02.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/03.jpg" target="_blank" rel="noopener"><img src="../images/sulis/03.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/04.jpg" target="_blank" rel="noopener"><img src="../images/sulis/04.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/07.jpg" target="_blank" rel="noopener"><img src="../images/sulis/07.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/01.jpg" target="_blank" rel="noopener"><img src="../images/sulis/01.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/05.jpg" target="_blank" rel="noopener"><img src="../images/sulis/05.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/06.jpg" target="_blank" rel="noopener"><img src="../images/sulis/06.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/08.jpg" target="_blank" rel="noopener"><img src="../images/sulis/08.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/09.jpg" target="_blank" rel="noopener"><img src="../images/sulis/09.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/10.jpg" target="_blank" rel="noopener"><img src="../images/sulis/10.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/11.jpg" target="_blank" rel="noopener"><img src="../images/sulis/11.jpg" loading="lazy" decoding="async" alt=""></a>
+      </div>
+
+      <p><b>Hardware:</b> Brutally cannibalised from the remains of a defunct Ender 3 printer, the gantry system uses extrusions, belt drives and stepper motors for the x and y axes. The motors are controlled by an Arduino Uno with the CNC shield running GRBL v1.1. The arm, comprising of three M966R metal gear servos with custom 3D printed joints, is controlled by a PCA9685 servo board. An existing TPU compliant gripper design was 3D printed, fitted with a Sg90 servo motor and used as the end effector. Both are controlled from custom ROS2 nodes on a Raspberry Pi 5. There is a Pi camera on the gripper and looking down at the workbench to identify clutter, and a GUI showing camera feeds, a gantry control panel and the detected objects.</p>
+
+    </section>
+
+    <section>
+      <h2>User Interface and Object Detection</h2>
+      <div class="gallery">
+        <a href="../images/sulis/12.jpg" target="_blank" rel="noopener"><img src="../images/sulis/12.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/13.jpg" target="_blank" rel="noopener"><img src="../images/sulis/13.jpg" loading="lazy" decoding="async" alt=""></a>
+        <a href="../images/sulis/14.jpg" target="_blank" rel="noopener"><img src="../images/sulis/14.jpg" loading="lazy" decoding="async" alt=""></a>
+      </div>
+      <p><b>Software:</b> We trained two YOLO V8 model on different datasets, one to detect tools, the other to detect electronics. These models run in parallel on the laptop, through a python script that also computes and plots the location of each detected object. Our front end is built using 'pyOpenGL' and 'Dear imgui' and allows switching between manual control mode and autonomous detection and tracking mode. Another script listens for voice commands from the user to move to any target position, or to move to the position of a tool.</p>
+    </section>  
+    </section>
+
+    <footer>
+      <p>[Footer text]</p>
+    </footer>
+
+  </main>
+</body>
+</html>

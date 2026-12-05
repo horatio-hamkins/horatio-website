@@ -70,18 +70,17 @@ items:
       - label: project page
         url: /assets/files/ai_marker_buisness_report.pdf
 
-  - title: "Sulis: The Omniscient Autonomous Workbench Assistant"
+  - title: "Sulis: The Omniscient Autonomous Workbench Assistant - 2026"
+    image: images/sulisworkbench.jpg
     video: images/sulisworkbench.mp4
     description: >
       The second law of hackathons state that the disorder of one's workbench tends
       to a maximum. Having participated in previous hackathons ourselves, 
       we wholeheartedly agree, and thus in Bath hack 2026, we aimed to remedy this problem. 
-      Much like Sisyphus, poor Sulis - the godess of Bath - is stuck in an eternal quest 
+      Much like Sisyphus, poor Sulis (the godess of Bath) is stuck in an eternal quest 
       to keep the workbench as tidy as possible.
     links:
       - label: project page
-      - label: devpost
-        url: https://devpost.com/software/sulis-the-omniscient-autonomous-workbench-cleaner
-
+        url: /sulis/
   
  
