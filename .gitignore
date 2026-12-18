@@ -10,3 +10,5 @@ node_modules
 package.json
 favicon.ico
 originals/
+_publish/posts.local.toml
+_publish/backups/

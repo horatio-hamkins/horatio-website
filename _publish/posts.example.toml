@@ -1,0 +1,8 @@
+# Copy to posts.local.toml, which git ignores: this repo is public, and a Doc link
+# lets anyone read the notes and comments in that Doc.
+[my-post]                      # page address: /blog/my-post/
+doc = "https://docs.google.com/document/d/.../edit"
+title = "My post"              # if the Doc repeats this near the top, that line is removed
+date = 2026-12-18
+description = "Shown on the blog index."
+ready = false                  # true = visible on the site
